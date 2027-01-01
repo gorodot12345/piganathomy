@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Piganathomy — интерактивный атлас анатомии свиньи</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="scene"></canvas>
+
+    <header class="topbar glass">
+      <div class="brand">
+        <div class="brand-mark">🐖</div>
+        <div>
+          <div class="brand-title">PIGANATHOMY</div>
+          <div class="brand-sub">Интерактивный атлас анатомии свиньи · 3D-тренажёр</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <label class="time-select" title="Время суток на ферме">
+          <span>☀️</span>
+          <select id="timeOfDay">
+            <option value="morning">Утро</option>
+            <option value="day" selected>День</option>
+            <option value="sunset">Закат</option>
+          </select>
+        </label>
+        <button id="btnSound" class="icon-btn" title="Звук фермы">🔇</button>
+        <button id="btnHelp" class="icon-btn" title="Как пользоваться">?</button>
+      </div>
+    </header>
+
+    <aside id="leftPanel" class="panel glass">
+      <nav class="tabs">
+        <button class="tab active" data-tab="layers">Слои</button>
+        <button class="tab" data-tab="atlas">Атлас</button>
+        <button class="tab" data-tab="feed">Кормление</button>
+        <button class="tab" data-tab="quiz">Викторина</button>
+      </nav>
+      <div id="tabContent" class="tab-content"></div>
+    </aside>
+
+    <aside id="rightPanel" class="panel glass">
+      <div id="infoContent"></div>
+    </aside>
+
+    <div id="bottomBar" class="bottombar glass">
+      <div class="view-group" id="viewPresets">
+        <span class="bar-label">Вид:</span>
+        <button data-view="threeQuarter" class="pill active">3/4</button>
+        <button data-view="side" class="pill">Сбоку</button>
+        <button data-view="front" class="pill">Спереди</button>
+        <button data-view="top" class="pill">Сверху</button>
+        <button data-view="farm" class="pill">Ферма</button>
+        <button data-view="cutaway" class="pill">Разрез</button>
+      </div>
+      <div class="bar-divider"></div>
+      <label class="xray-control" title="Прозрачность кожи — рентген-режим">
+        <span>Рентген</span>
+        <input id="xraySlider" type="range" min="0" max="100" value="100">
+        <span id="xrayValue">100%</span>
+      </label>
+      <div class="hint">ЛКМ — вращать · колесо — приблизить · ПКМ — сдвинуть</div>
+    </div>
+
+    <div id="tooltip" class="tooltip"></div>
+    <div id="toast" class="toast"></div>
+
+    <div id="modal" class="modal hidden">
+      <div class="modal-card glass">
+        <button id="modalClose" class="modal-close">✕</button>
+        <div id="modalContent"></div>
+      </div>
+    </div>
+  </div>
+  <script src="./app.bundle.js"></script>
+</body>
+</html>

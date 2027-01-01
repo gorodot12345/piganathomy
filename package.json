@@ -1,0 +1,14 @@
+{
+  "name": "piganathomy",
+  "version": "1.0.0",
+  "description": "Офлайн 3D-тренажёр анатомии свиньи на HTML + Three.js",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --format=iife --target=es2020 --minify --outfile=app.bundle.js",
+    "dev": "esbuild src/main.js --bundle --format=iife --target=es2020 --outfile=app.bundle.js --watch"
+  },
+  "dependencies": {
+    "esbuild": "^0.25.0",
+    "three": "^0.188.0"
+  }
+}
